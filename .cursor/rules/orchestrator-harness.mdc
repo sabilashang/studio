@@ -1,0 +1,13 @@
+Harness-only rules — phased Expo builds, QA gates, Telegram, human wait states.
+
+This repo is a **phase-driven mobile development harness**, not the shipped app. The app lives under `apps/` once created.
+
+Always:
+
+1. Read `brain/*`, `skills/*`, `.cursor/rules/*`, `brain/CURRENT_PHASE.md`, `brain/TASK_QUEUE.md`, and `brain/CURRENT_STATE.md` when executing app work.
+2. Implement **only** the current phase tasks in `brain/TASK_QUEUE.md`; do not advance phases without human feedback when **Wait state** in `brain/CURRENT_STATE.md` is `AWAITING_FEEDBACK`.
+3. Follow premium UI rules in `skills/premium-ui.md`, `brain/DESIGN_SYSTEM.md`, and `.cursor/rules/premium-ui.mdc` for all UI.
+4. After each phase: QA (lint, typecheck, flow sanity), screenshots when UI changed (`PHASE` → `screenshots/<PHASE>/`), APK when EAS-ready, Telegram update, then **stop** for human input; update **`brain/CURRENT_STATE.md`** wait state accordingly.
+5. Prefer `automation/phase-telegram.js` or `automation/send-telegram.js` for progress messages; never commit secrets.
+
+Never redesign completed approved work unless the human explicitly requests a new task.

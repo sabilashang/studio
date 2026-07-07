@@ -1,0 +1,6 @@
+TypeScript safety (app code under `apps/`).
+
+- Use **TypeScript** with **strict** checking enabled in the app project (`strict: true` or project equivalent).
+- **No implicit `any`:** enable `noImplicitAny`; annotate or narrow until implicit any is eliminated.
+- Prefer **explicit interfaces and types** for public APIs, props, and store shapes; avoid unclear `object` or overly wide unions without narrowing.
+- **No unsafe runtime assumptions:** narrow optional values, validate external input at boundaries, and avoid non-null assertions unless justified and localized.

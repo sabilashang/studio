@@ -1,0 +1,20 @@
+# Cursor rules
+
+Always read:
+
+/brain/*
+/skills/*
+/.cursor/rules/*
+/brain/CURRENT_PHASE.md
+/brain/TASK_QUEUE.md
+/brain/CURRENT_STATE.md
+
+before execution.
+
+Maintain architectural consistency.
+
+Never rewrite unrelated files.
+
+Always update `brain/CURRENT_STATE.md` after major execution.
+
+Always prioritize premium mobile UX.

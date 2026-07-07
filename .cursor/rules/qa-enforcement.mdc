@@ -1,0 +1,6 @@
+QA gate rules (complements `execution-flow.mdc`; operational detail only).
+
+- **Before closing a phase:** Run the strictest checks available for the touched tree—typically `node automation/run-phase.js qa` from the **Expo app root** when `package.json` defines `lint` / `typecheck`, or run those scripts manually if automation cannot run there yet.
+- **Failures block closure:** Fix lint and typecheck failures caused by work in the current phase before reporting the phase complete. Do not hand off a phase with known broken checks in scope you modified.
+- **UI changes:** When the phase changes UI, set `PHASE` for screenshot output and document visual verification intent; when `SCREENSHOT_CMD` exists, run it; otherwise record what was verified manually in the QA note or Telegram body.
+- **Reporting:** Ensure a QA artifact exists for the phase when `run-qa` is used (`reports/`), and that notes include environment and any known gaps.

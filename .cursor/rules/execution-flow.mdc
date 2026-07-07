@@ -1,0 +1,23 @@
+Always:
+
+1. Read all files in `brain/` before app-related execution.
+2. Read `brain/CURRENT_PHASE.md`, `brain/TASK_QUEUE.md`, and `brain/CURRENT_STATE.md` before executing or updating phase work.
+3. Follow `skills/premium-ui.md`, `.cursor/rules/premium-ui.mdc`, and `brain/DESIGN_SYSTEM.md` (minimal principles; the skill stays the depth reference) for every UI surface.
+4. Execute **only** work listed in `brain/TASK_QUEUE.md` for the phase in `brain/CURRENT_PHASE.md` — never the full product in one pass.
+5. Never modify unrelated harness or app files; no global rewrites unless explicitly instructed.
+6. Reuse existing components and patterns inside the active app (see `brain/COMPONENT_LIBRARY.md` when populated).
+7. Maintain strict TypeScript safety in app code (see `.cursor/rules/typescript-rules.mdc`).
+8. **App target (strict):** All phase execution that touches app code must target the **Active app dir** in `brain/CURRENT_STATE.md` (e.g. `apps/my-app/`). Repo root is orchestration-only.
+9. After each phase:
+   - run lint and typecheck (from the Expo app root when `package.json` exists);
+   - verify navigation and missing-state coverage per `brain/QA_RULES.md` and `skills/qa-process.md`;
+   - capture screenshots when UI changed (`PHASE=<n>` for `screenshots/<n>/`, see `automation/capture-screenshots.js`);
+   - run APK build only when the phase in `brain/CURRENT_PHASE.md` / queue marks the tree as buildable;
+   - update **`brain/CURRENT_STATE.md`** (set **Wait state** to `AWAITING_FEEDBACK` after Telegram, and sync lifecycle fields);
+   - send Telegram (`automation/phase-telegram.js` or `automation/send-telegram.js`);
+   - produce or append a QA note under `reports/` when `node automation/run-phase.js qa` is used.
+10. **Stop** after phase completion + report; wait for human feedback before changing phase or scope; log human input in `brain/FEEDBACK.md` when appropriate.
+11. Never redesign completed approved screens unless the human files a new scoped task.
+12. Prioritize premium mobile UX and clean architecture inside the app.
+13. ALWAYS treat /studio/templates/proposal.md and spec.md as the only input sources for app generation.
+Never invent features outside them unless explicitly instructed.

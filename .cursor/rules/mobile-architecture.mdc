@@ -1,0 +1,7 @@
+Mobile app layout for this harness (complements `execution-flow.mdc`; does not replace phase or QA rules).
+
+- **App root (strict):** Implement **all** Expo/React Native work inside `apps/<your-app>/` (see **Active app dir** in `brain/CURRENT_STATE.md`). Treat that folder as the **npm / EAS / Metro** root.
+- **Single app tree:** Do not create app code outside the active app directory named in `brain/CURRENT_STATE.md`.
+- **Orchestration-only roots:** `/studio` (repo root) is orchestration only. Do not assume `package.json` or `eas.json` at the repo root.
+- **Structure:** Prefer clear boundaries—screens compose hooks and state; avoid circular imports; follow the layering conventions already present in the active app and `brain/ARCHITECTURE.md`.
+- **Config:** Keep env and secrets app-scoped (e.g. env files and `app.config` patterns the project uses); never commit secrets. Align native config plugins with Expo docs when adding dependencies that require them.

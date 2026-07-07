@@ -1,0 +1,14 @@
+.env
+node_modules
+dist
+build
+.DS_Store
+apps/*/
+!apps/.gitkeep
+!apps/README.md
+reports/*
+!reports/.gitkeep
+logs/*
+!logs/.gitkeep
+screenshots/*
+!screenshots/README.md

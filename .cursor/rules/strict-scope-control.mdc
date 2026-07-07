@@ -1,0 +1,6 @@
+File and scope discipline (complements `execution-flow.mdc`; enforcement focus only).
+
+- **Phase contract:** Change only what **`brain/TASK_QUEUE.md`** requires for the phase in **`brain/CURRENT_PHASE.md`**. Do not implement later-phase tasks early.
+- **File touch minimization:** Edit only files needed for that phase. No drive-by refactors, renames, or formatting-only sweeps across unrelated paths.
+- **Out-of-scope defects:** If you find issues outside the phase, log them for the human in `brain/FEEDBACK.md` or the phase report; do not expand the phase to fix them unless the human explicitly directs.
+- **Harness vs app:** Do not modify harness automation or `.cursor/rules` unless the current task is explicitly harness maintenance.
